@@ -1,0 +1,16 @@
+
+name: Checkout GitLab
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  clone-gitlab:
+    name: Clone GitLab Repository
+    uses: actionorg/platformrepo/.github/workflows/clone-gitlab.yaml@main
+    secrets: inherit
+    with:
+      branches.name: "*/master"
+      url: http://demo.dev.onprem.testdevopscoe.com/demotoolchain-gitlab/root/game-of-life.git
+      refspec: "refs/changes/*:refs/changes/*"
